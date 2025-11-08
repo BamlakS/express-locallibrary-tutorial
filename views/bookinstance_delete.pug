@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1 #{title}
+  p
+    strong Book:
+    |  #{bookinstance.book.title}
+  p
+    strong Imprint:
+    |  #{bookinstance.imprint}
+  p
+    strong Status:
+    |  #{bookinstance.status}
+  form(method='POST')
+    input(type='hidden', name='bookinstanceid', value=bookinstance._id)
+    button.btn.btn-primary(type='submit') Delete
+    a.btn.btn-primary(href=bookinstance.book.url) Cancel

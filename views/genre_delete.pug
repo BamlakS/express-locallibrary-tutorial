@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1 #{title}: #{genre.name}
+
+  if genre_books.length
+    p #[strong Delete the following books before attempting to delete this genre.]
+    ul
+      each b in genre_books
+        li
+          a(href=b.url)= b.title
+  else
+    p Do you really want to delete this genre?
+    form(method='POST')
+      input(type='hidden', name='genreid', value=genre._id)
+      button.btn.btn-danger(type='submit') Delete
+      a.btn.btn-secondary(href=genre.url) Cancel
